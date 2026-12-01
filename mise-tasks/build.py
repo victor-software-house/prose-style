@@ -1,19 +1,17 @@
 #!/usr/bin/env python3
 #MISE description="ProseStyle.zip, the hakkiri package, and PullRequestStyle.zip"
 #MISE tools = { python = "3.15.2" }
-"""Build ProseStyle.zip, the hakkiri package, and PullRequestStyle.zip, the Vale
-package a pull request's text adds to the frozen v0.0.14 ProseStyle zip.
+"""Build ProseStyle.zip and PullRequestStyle.zip, the hakkiri packages.
 
-Each zip holds the tracked files of its folder and nothing else: ProseStyle's
-rules, vocabulary, settings file, NOTICE and LICENSE, so a project's one
-download is exactly what the tests ran on.
+Each zip contains the tracked files of its folder and nothing else, so a
+project's download is what the tests ran on.
 """
 
 import subprocess
 import zipfile
 
 PACKAGE = "ProseStyle"
-# The Vale package of the pull request check: it holds its own files only.
+# The hakkiri package of the pull request check: it contains its own files only.
 PULL_REQUEST = "PullRequestStyle"
 # A fixed time for every entry, so the same inputs build the same bytes.
 EPOCH = (1980, 1, 1, 0, 0, 0)

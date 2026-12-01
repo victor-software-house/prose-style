@@ -1,0 +1,50 @@
+# Read by hakkiri after ProseStyle's own settings, in the job that checks a
+# pull request's title and description.
+# It touches only the two extensions that job writes, so a project's docs never see it.
+formats:
+  pr-title: md
+  pr-body: md
+
+files:
+  # The title: one Conventional Commit line.
+  # Its type and scope are code, so the prose rules read only the subject after them.
+  '*.pr-title':
+    styles: [ProseStyle, PullRequestStyle]
+    token_ignores:
+      - '(\A[a-z]+(?:\([^)\s]+\))?!?:)'
+    ProseStyle.AutomatedReadability: off
+    ProseStyle.ColemanLiau: off
+    ProseStyle.FleschReadingEase: off
+    ProseStyle.GunningFog: off
+    ProseStyle.LIX: off
+    ProseStyle.SMOG: off
+    ProseStyle.Polysyllables: off
+    ProseStyle.PassiveVoice: off
+    ProseStyle.OxfordComma: off
+    ProseStyle.Contractions: off
+    ProseStyle.FirstPersonPlural: off
+    ProseStyle.FirstPersonSingular: off
+    ProseStyle.DateFormat: off
+    ProseStyle.TimeFormat: off
+    ProseStyle.GradeLevel: off
+
+  # The description, with every reference GitHub links written as a link.
+  # A line break renders as a break there, so no break needs two trailing spaces.
+  '*.pr-body':
+    styles: [ProseStyle]
+    ProseStyle.HardBreak: off
+    ProseStyle.AutomatedReadability: off
+    ProseStyle.ColemanLiau: off
+    ProseStyle.FleschReadingEase: off
+    ProseStyle.GunningFog: off
+    ProseStyle.LIX: off
+    ProseStyle.SMOG: off
+    ProseStyle.Polysyllables: off
+    ProseStyle.PassiveVoice: off
+    ProseStyle.OxfordComma: off
+    ProseStyle.Contractions: off
+    ProseStyle.FirstPersonPlural: off
+    ProseStyle.FirstPersonSingular: off
+    ProseStyle.DateFormat: off
+    ProseStyle.TimeFormat: off
+    ProseStyle.GradeLevel: off

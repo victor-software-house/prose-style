@@ -1,5 +1,5 @@
 # Cases for the pull request package.
-# They are linted through the frozen `v0.0.14` ProseStyle zip, as the organization's check of pull requests reads it.
+# They run through the built ProseStyle.zip and PullRequestStyle.zip on hakkiri.
 - name: a pull request title runs the title rule and the prose rules
   format: .pr-title
   input: |
@@ -7,7 +7,7 @@
   contains:
     - PullRequestStyle.ConventionalTitle
     - ProseStyle.Exclamation
-  absent: Direct.Ease
+  absent: ProseStyle.GradeLevel
 - name: a Conventional Commit title passes, its type and scope unread
   format: .pr-title
   input: |

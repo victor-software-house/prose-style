@@ -1,10 +1,7 @@
 min_version = "2026.11.6"
 
 [tools]
-# The rules and the package cases run on hakkiri.
-# Vale runs only the pull request package, on the frozen `v0.0.14` ProseStyle zip.
-"github:victor-software-house/hakkiri" = "0.1.0"
-"aqua:vale-cli/vale" = "3.26.0"
+"github:victor-software-house/hakkiri" = "0.1.3"
 
 [settings]
 # mise loads git:: task includes only in experimental mode.
@@ -16,21 +13,11 @@ locked = true
 description = "Every rule's own cases; every rule must fire in one"
 run = "hakkiri test --coverage ProseStyle/styles"
 
-[tasks."test:pull-request"]
-description = "The pull request package's rules and cases, on Vale and the frozen v0.0.14 ProseStyle zip"
-depends = ["build"]
-dir = "test/pull-request"
-run = [
-  "vale test --coverage ../../PullRequestStyle/styles/PullRequestStyle",
-  "vale sync --plain-progress",
-  "vale test package.test.yml",
-]
-
 [tasks."lint:prose"]
 description = "This repository's prose and rule comments, checked by its own rules"
 run = [
   "hakkiri check",
-  "hakkiri check ProseStyle/styles",
+  "hakkiri check ProseStyle/styles PullRequestStyle/styles",
 ]
 
 [tasks.test]

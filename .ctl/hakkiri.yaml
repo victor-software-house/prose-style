@@ -6,5 +6,6 @@ fail_level: suggestion
 packages:
   - path: ProseStyle/styles
 files:
-  'test/pull-request/styles/**': {styles: []}
+  'test/pull-request/package/**': {styles: []}
+  'test/package/**': {styles: []}
   'test/styles/**': {styles: []}

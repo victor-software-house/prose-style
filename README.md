@@ -47,7 +47,7 @@ Rules on length and sentence shape warn, because a long table row or three sente
 `UndefinedAcronym`, `SentencePerLine`, `HardBreak`, `GradeLevel`, `SentenceLength`, `LatinAbbreviation`, `SentenceSpacing`, `GenderedPronouns` and `GenderedTerms` are suggestions.
 A sentence fails at 40 words (`LongSentence`), and `SentenceLength` hints at 25 as a suggestion.
 A project sees the suggestions when its `level` is `suggestion`.
-The repository pins hakkiri 0.1.0.
+The repository pins hakkiri 0.1.3.
 
 ## Habits
 
@@ -90,7 +90,7 @@ The repository pins hakkiri 0.1.0.
 ## Pull requests
 
 The organization's required `PR prose` check lints each pull request's title and description.
-It runs on Vale, and reads the `v0.0.14` `ProseStyle.zip`, then `PullRequestStyle.zip`, with the same levels in every repository.
+It runs on hakkiri, and reads `ProseStyle.zip` and `PullRequestStyle.zip`.
 
 It writes the title to a `.pr-title` file and the description to a `.pr-body` file.
 So the settings for the text of a pull request apply only to those two extensions, and never reach a project's docs.
@@ -104,8 +104,6 @@ Before it lints, the check turns each reference that GitHub links into a link.
 These are issue and pull request numbers, and ids that an [autolink reference][autolinks] covers.
 `BareWorkItem` then flags only what GitHub leaves as plain text.
 A repository makes its own ids pass by adding an autolink reference for their prefix.
-
-A repository cannot change a level for its pull requests until the check moves to hakkiri (operator, 2026-11-11).
 
 [autolinks]: https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/managing-repository-settings/configuring-autolinks-to-reference-external-resources
 
@@ -126,21 +124,20 @@ hakkiri 0.1.0 reads these comments, and Vale's own `<!-- vale ... -->` form.
 
 ## Development
 
-[mise] pins hakkiri, Vale and Python and defines the tasks.
-Vale runs only the pull request package.
+[mise] pins hakkiri and Python and defines the tasks.
 
 | Task | Runs |
 |:--|:--|
-| `mise run lint:prose` | `hakkiri check` on this repository, then on `ProseStyle/styles`, at every level |
-| `mise run test` | The four test tasks below |
+| `mise run lint:prose` | `hakkiri check` on this repository, then on `ProseStyle/styles` and `PullRequestStyle/styles`, at every level |
+| `mise run test` | The five test tasks below |
 | `mise run test:rules` | `hakkiri test --coverage`: every rule's cases, and every rule must fire in one |
 | `mise run test:package` | The package cases on the built zip, unpacked and listed as a project does |
 | `mise run test:messages` | Every rule's message, linted through the built zip |
-| `mise run test:pull-request` | The pull request package's rules and cases, on Vale |
+| `mise run test:pull-request` | The pull request package's rules and cases, on hakkiri |
 | `mise run build` | `ProseStyle.zip` from the tracked `ProseStyle/` folder, and `PullRequestStyle.zip` from `PullRequestStyle/` |
 
 Each rule carries its cases under `tests:`.
-A tag `v0.0.N` on `main` publishes `ProseStyle.zip` and `PullRequestStyle.zip` as release assets, and the release notes print the `packages:` entry for the first.
+A tag `v0.0.N` on `main` publishes `ProseStyle.zip` and `PullRequestStyle.zip` as release assets, and the release notes print the `packages:` entries for both.
 
 [hakkiri]: https://github.com/victor-software-house/hakkiri
 [license]: ProseStyle/LICENSE

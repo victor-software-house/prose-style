@@ -1,10 +1,12 @@
 # A pull request title becomes the subject of the squash commit.
 # Release tools read its type, so it follows Conventional Commits 1.0.0.
-extends: script
+extends: existence
 message: "Not a Conventional Commit title. Write it as type(scope): subject, as in fix(parser): keep a trailing comma."
 level: error
 scope: raw
-script: ConventionalTitle.tengo
+nonword: true
+tokens:
+  - '\A(?!\s*(?:build|chore|ci|docs|feat|fix|perf|refactor|revert|style|test)(?:\([a-z0-9][a-z0-9._/-]*\))?!?: \S)[\s\S]+'
 tests:
   - name: flags a title with no type
     input: Updated the parser
