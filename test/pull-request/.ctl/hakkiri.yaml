@@ -1,0 +1,6 @@
+# Sample project for the pull request tests.
+# The test task unpacks both zips into `package/`.
+level: suggestion
+packages:
+  - path: package/ProseStyle/styles
+  - path: package/PullRequestStyle/styles
