@@ -14,7 +14,7 @@ The `README.md` lists the habits it flags and how a project uses it.
 - `ProseStyle/styles/ProseStyle/*.yml`: one rule per file, each with its `tests:`.
 - `ProseStyle/styles/config/vocabularies/ProseStyle/accept.txt`: words an upstream rule flags that have a plain technical use, such as the noun `harness`.
   hakkiri reads each entry as an exception, so `SlopWords` lets the noun pass and still flags `harnessed` and `harnessing`.
-- `PullRequestStyle/`: the hakkiri package the organization's pull request check reads after `ProseStyle.zip`.
+- `PullRequestStyle/`: the hakkiri package that checks pull requests after `ProseStyle.zip`.
   Its `.ctl/hakkiri.yaml` sets the rules for the `.pr-title` and `.pr-body` files that check writes, and its style contains the rules only pull request text needs.
 - `mise-tasks/build.py`: zips the tracked `ProseStyle/` folder and the tracked `PullRequestStyle/` folder, with fixed times, so the same inputs give the same bytes.
 - `mise-tasks/alerts/diff.py`: `mise run alerts:diff` runs Vale and hakkiri over the files of some checkouts and diffs their alerts by rule.

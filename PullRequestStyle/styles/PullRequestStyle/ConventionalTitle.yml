@@ -1,5 +1,5 @@
 # A pull request title becomes the subject of the squash commit.
-# Release tools read its type, so it follows Conventional Commits 1.0.0.
+# Release tools read its type, so it follows Conventional Commits 1.0.0 with a lowercase scope.
 extends: existence
 message: "Not a Conventional Commit title. Write it as type(scope): subject, as in fix(parser): keep a trailing comma."
 level: error
@@ -14,6 +14,9 @@ tests:
   - name: flags an unknown type and a capital
     input: |
       Feature: add a parser
+    contains: PullRequestStyle.ConventionalTitle
+  - name: flags an uppercase scope
+    input: "feat(API): add a parser"
     contains: PullRequestStyle.ConventionalTitle
   - name: passes a type, a scope and a breaking mark
     input: "feat(parser)!: keep a trailing comma"

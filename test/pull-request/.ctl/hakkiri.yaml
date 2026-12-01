@@ -1,6 +1,5 @@
-# A sample project for the pull request package cases.
-# `mise run test:pull-request` unpacks ProseStyle.zip and PullRequestStyle.zip
-# into `package/`, matching the organization's pull request check.
+# Sample project for the pull request tests.
+# The test task unpacks both zips into `package/`.
 level: suggestion
 packages:
   - path: package/ProseStyle/styles
