@@ -1,7 +1,7 @@
 # A bare PR, MR, ticket or ledger code means nothing to a reader, whatever its number of digits.
 # Say what it is, and link it.
 #
-# These pass: a code in link text, in a code span or in a fenced block.
+# These pass: a code in link text, in a code span, in a fenced block, or inside TODO(ID) / FIXME(ID).
 # So does a standard name such as `SHA-256`, `DNS-01` or `UTC-3`.
 # Licence identifiers such as `MPL-2.0` or `BSD-2` pass too, and so do Unicode standard numbers such as `UAX #9`.
 #
@@ -12,7 +12,7 @@ message: "Write the title of '%s' and link it."
 level: error
 scope: text & ~code & ~link & ~frontmatter
 raw:
-  - '(?<![\[\w/`#&-])(?<!(?:UAX|UTS|UTR) )(?!(?:SHA|UTF|ISO|RFC|CVE|AES|TLS|HTTP|DNS|UTC|GMT|IPv|W|MPL|GPL|LGPL|AGPL|EUPL|BUSL|EPL|CDDL|BSD|OFL|ECMA|FNV|IEEE)-)(?:#\d+|![1-9]\d*|[A-Z][A-Z0-9]{1,6}-\d+)(?![\w\]`-])'
+  - '(?<![\[\w/`#&-])(?<!(?:TODO|FIXME)\()(?<!(?:UAX|UTS|UTR) )(?!(?:SHA|UTF|ISO|RFC|CVE|AES|TLS|HTTP|DNS|UTC|GMT|IPv|W|MPL|GPL|LGPL|AGPL|EUPL|BUSL|EPL|CDDL|BSD|OFL|ECMA|FNV|IEEE)-)(?:#\d+|![1-9]\d*|[A-Z][A-Z0-9]{1,6}-\d+)(?![\w\]`-])'
 tests:
   - name: flags PR, ticket and MR codes
     input: 'See PR #123, EVO-9673, and !294 for details.'
@@ -59,4 +59,7 @@ tests:
       - "'EVO-9673'"
   - name: leaves a licence identifier and a Unicode standard number alone
     input: Licensed MPL-2.0, GPL-3.0, AGPL-3.0, EUPL-1.2, BUSL-1.1 and BSD-2, with the rules of UAX #9 and ECMA-48.
+    want: ''
+  - name: leaves TODO and FIXME work item markers alone
+    input: 'TODO(VER-195): remove this temporary step. FIXME(QCTL-006): drop fallback.'
     want: ''
