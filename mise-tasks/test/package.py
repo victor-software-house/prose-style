@@ -4,7 +4,7 @@
 #MISE tools = { python = "3.15.2" }
 """Unpack ProseStyle.zip into test/package and run test/package.test.yml on it.
 
-test/.ctl/hakkiri.yaml lists the unpacked styles folder, so hakkiri reads the
+test/.config/hakkiri.yaml lists the unpacked styles folder, so hakkiri reads the
 package settings beside it as it does for a project that pins the release.
 """
 

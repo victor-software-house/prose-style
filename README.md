@@ -4,7 +4,7 @@ A [hakkiri] package that flags the speech habits of AI-written text.
 
 ## Setup
 
-Pin the release in a project's `.ctl/hakkiri.yaml` by `url` and `sha256`.
+Pin the release in a project's `.config/hakkiri.yaml` by `url` and `sha256`.
 The release notes print the entry:
 
 ```yaml
@@ -13,7 +13,7 @@ packages:
     sha256: <the hash in the release notes>
 ```
 
-The package's own `.ctl/hakkiri.yaml` turns the style on for Markdown and MDX (Markdown with components).
+The package's own `.config/hakkiri.yaml` turns the style on for Markdown and MDX (Markdown with components).
 It also checks the comments in Rust, Swift, Go, TypeScript, JavaScript, YAML, TOML and Shell files.
 It sets the vocabulary to `ProseStyle`.
 hakkiri reads each comment as Markdown and never reads a string literal.
@@ -47,7 +47,7 @@ Rules on length and sentence shape warn, because a long table row or three sente
 `UndefinedAcronym`, `SentencePerLine`, `HardBreak`, `GradeLevel`, `SentenceLength`, `LatinAbbreviation`, `SentenceSpacing`, `GenderedPronouns` and `GenderedTerms` are suggestions.
 A sentence fails at 40 words (`LongSentence`), and `SentenceLength` hints at 25 as a suggestion.
 A project sees the suggestions when its `level` is `suggestion`.
-The repository pins hakkiri 0.1.3.
+The repository pins hakkiri 0.2.0.
 
 ## Habits
 

@@ -218,7 +218,7 @@ def hakkiri_alerts(binary: Path, repo: Path, name: str, styles: Path, out: Path)
     config, notes = convert(ini.read_text(), styles)
     (folder / "conversion.txt").write_text("\n".join(notes) + ("\n" if notes else ""))
     (folder / "hakkiri.yaml").write_text(json.dumps(config, indent=2, ensure_ascii=False) + "\n")
-    # Not in `.ctl`, so the project root is the checkout, and not the repository's own hakkiri config.
+    # Not in `.config`, so the project root is the checkout, and not the repository's own hakkiri config.
     temporary = repo / ".alert-diff.hakkiri.yaml"
     env = {key: value for key, value in os.environ.items() if not key.startswith("HAKKIRI_")}
     env.update(HAKKIRI_GITIGNORE="false", HAKKIRI_ON_UNMATCHED="ignore", NO_COLOR="1")

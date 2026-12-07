@@ -1,4 +1,4 @@
-# Read by hakkiri before the project's own .ctl/hakkiri.yaml, which wins.
+# Read by hakkiri before the project's own .config/hakkiri.yaml, which wins.
 # Words the style flags that have a plain technical use here.
 vocab: [ProseStyle]
 
