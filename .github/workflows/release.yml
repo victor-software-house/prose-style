@@ -1,5 +1,5 @@
 # A tag `v0.0.N` on main publishes two hakkiri packages.
-# `ProseStyle.zip` is the package a project pins by `url` and `sha256` in `.ctl/hakkiri.yaml`.
+# `ProseStyle.zip` is the package a project pins by `url` and `sha256` in `.config/hakkiri.yaml`.
 # `PullRequestStyle.zip` adds the pull request rules and settings for `.pr-title` and `.pr-body`.
 name: Release
 
@@ -39,7 +39,7 @@ jobs:
           hash="$(sha256sum ProseStyle.zip | cut -d' ' -f1)"
           pr_hash="$(sha256sum PullRequestStyle.zip | cut -d' ' -f1)"
           {
-            echo "Add the package to \`.ctl/hakkiri.yaml\`:"
+            echo "Add the package to \`.config/hakkiri.yaml\`:"
             echo
             echo '```yaml'
             echo "packages:"

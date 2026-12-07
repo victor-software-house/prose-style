@@ -5,7 +5,7 @@ The `README.md` lists the habits it flags and how a project uses it.
 
 ## Layout
 
-- `ProseStyle/.ctl/hakkiri.yaml`: the package settings that hakkiri applies before a project's own.
+- `ProseStyle/.config/hakkiri.yaml`: the package settings that hakkiri applies before a project's own.
   They turn the style on for Markdown, MDX (Markdown with components) and the comments of Rust, Swift, Go, TypeScript, JavaScript, YAML, TOML and Shell files.
   They also turn the 14 opt-in rules off, and set the switches for source files and OpenSpec.
 - `ProseStyle/renames.tsv`: each Vale rule of `v0.0.14` beside the rule that replaces it, or `-` when the package drops it.
@@ -15,7 +15,7 @@ The `README.md` lists the habits it flags and how a project uses it.
 - `ProseStyle/styles/config/vocabularies/ProseStyle/accept.txt`: words an upstream rule flags that have a plain technical use, such as the noun `harness`.
   hakkiri reads each entry as an exception, so `SlopWords` lets the noun pass and still flags `harnessed` and `harnessing`.
 - `PullRequestStyle/`: the hakkiri package that checks pull requests after `ProseStyle.zip`.
-  Its `.ctl/hakkiri.yaml` sets the rules for the `.pr-title` and `.pr-body` files that check writes, and its style contains the rules only pull request text needs.
+  Its `.config/hakkiri.yaml` sets the rules for the `.pr-title` and `.pr-body` files that check writes, and its style contains the rules only pull request text needs.
 - `mise-tasks/build.py`: zips the tracked `ProseStyle/` folder and the tracked `PullRequestStyle/` folder, with fixed times, so the same inputs give the same bytes.
 - `mise-tasks/alerts/diff.py`: `mise run alerts:diff` runs Vale and hakkiri over the files of some checkouts and diffs their alerts by rule.
   Its arguments give the checkouts, the binaries and the package, and the tables go to an output folder.

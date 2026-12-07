@@ -10,23 +10,25 @@
 # So a very long line stays within the backtracking stack of `regexp2`.
 #
 # The rest matches BareWorkItem.
-# A code in link text, backticks, or TODO(ID) / FIXME(ID) passes, and so does a standard name such as `SHA-256` or `DNS-01`.
+# A code in link text or bare TODO(ID) / FIXME(ID) passes, and so does a standard name such as `SHA-256` or `DNS-01`.
+# Backticks do not exempt a work-item code in a comment.
 extends: existence
 message: "Write the title of '%s' and link it."
 level: error
 scope: raw.rs
 nonword: true
 tokens:
-  - '(?=(?:#\d{2,5}|![1-9]\d{1,4}|[A-Z][A-Z0-9]{1,6}-\d{2,5})(?![\w\]`-]))(?<![\[\w/`#&-])(?<!(?:TODO|FIXME)\()(?!(?:SHA|UTF|ISO|RFC|CVE|AES|TLS|HTTP|DNS|UTC|GMT|IPv|W)-)(?<=(?<![:/])//[^\n]*|(?<!\S)/\*[*!]?[ \t][^\n*]*(?:\*(?!/)[^\n*]*)*|(?:\A|\n)[ \t]*/\*[*!]?(?=\s)[^\n*]*(?:\*(?!/)[^\n*]*)*\n(?:[^\n*]*(?:\*(?!/)[^\n*]*)*\n){0,50}[^\n*]*(?:\*(?!/)[^\n*]*)*)(?:#\d{2,5}|![1-9]\d{1,4}|[A-Z][A-Z0-9]{1,6}-\d{2,5})(?![\w\]`-])'
+  - '(?=(?:#\d{2,5}|![1-9]\d{1,4}|[A-Z][A-Z0-9]{1,6}-\d{2,5})(?![\w\]-]))(?<![\[\w/#&-])(?<!\b(?:TODO|FIXME)\()(?!(?:SHA|UTF|ISO|RFC|CVE|AES|TLS|HTTP|DNS|UTC|GMT|IPv|W)-)(?<=(?<![:/])//[^\n]*|(?<!\S)/\*[*!]?[ \t][^\n*]*(?:\*(?!/)[^\n*]*)*|(?:\A|\n)[ \t]*/\*[*!]?(?=\s)[^\n*]*(?:\*(?!/)[^\n*]*)*\n(?:[^\n*]*(?:\*(?!/)[^\n*]*)*\n){0,50}[^\n*]*(?:\*(?!/)[^\n*]*)*)(?:#\d{2,5}|![1-9]\d{1,4}|[A-Z][A-Z0-9]{1,6}-\d{2,5})(?![\w\]-])'
 tests:
-  - name: flags a bare code in each kind of comment
+  - name: flags a bare or backticked code in each kind of comment
     format: rs
     input: |
       //! Started in EVO-9673.
 
-      /// Fixed in PR #123.
+      /// Fixed in PR #123 and `HKR-081`.
       fn f() {
           // See !294 first.
+          // TODO(`HKR-081`): backticks do not exempt a code.
           let d = 1; // trailing QCTL-006
           /* Block comment ABC-12 */
           /*
@@ -36,16 +38,20 @@ tests:
     contains:
       - "'EVO-9673'"
       - "'#123'"
+      - "'HKR-081'"
       - "'!294'"
       - "'QCTL-006'"
       - "'ABC-12'"
       - "'#456'"
-  - name: leaves codes in links and backticks, and standard names, in comments
+  - name: leaves links, bare TODO/FIXME markers and standard names in comments
     format: rs
     input: |
-      /// Use `QCTL-006`, [PR 40](https://example.com/pull/40), SHA-256 and UTF-8.
+      /// Use [QCTL-006](https://example.com/qctl-006), [PR 40](https://example.com/pull/40), SHA-256 and UTF-8.
       // TODO(VER-195): remove workaround.
       // FIXME(QCTL-006): drop fallback.
+      // TODO(#123): remove after upstream merge.
+      // FIXME(!294): drop legacy branch.
+      // ast-grep-ignore: no-escaped-newline (TODO(HKR-081))
       fn f() {}
     want: ''
   - name: leaves string literals, raw strings and macro bodies alone

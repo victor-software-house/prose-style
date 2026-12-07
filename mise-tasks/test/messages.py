@@ -2,7 +2,7 @@
 #MISE description="Lint every rule's message with the built package, so the package's own words pass its rules"
 #MISE depends=["test:package"]
 #MISE tools = { python = "3.15.2" }
-"""Lint each rule's message as a Markdown paragraph through test/.ctl/hakkiri.yaml.
+"""Lint each rule's message as a Markdown paragraph through test/.config/hakkiri.yaml.
 
 `test:package` unpacks the built zip into test/package first. A rule file with
 no one-line `message:` fails, so a message this script cannot read is never
@@ -45,7 +45,7 @@ def main() -> int:
         page = Path(tmp, "messages.md")
         page.write_text("".join(f"{text}\n\n" for _, text in paragraphs))
         run = subprocess.run(
-            ["hakkiri", "check", "--format", "json", "--config", "test/.ctl/hakkiri.yaml", str(page)],
+            ["hakkiri", "check", "--format", "json", "--config", "test/.config/hakkiri.yaml", str(page)],
             capture_output=True,
             text=True,
         )
