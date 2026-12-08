@@ -27,6 +27,7 @@ exceptions:
   - ASCII
   - AST
   - AWS
+  - BSD
   - CA
   - CD
   - CHANGELOG
@@ -90,6 +91,7 @@ exceptions:
   - MIT
   - MODIFIED
   - MR
+  - MTU
   - MUST
   - MX
   - NAT
@@ -156,6 +158,7 @@ exceptions:
   - URI
   - URL
   - US
+  - USB
   - UTC
   - UTF
   - UUID
@@ -167,6 +170,7 @@ exceptions:
   - WAN
   - WHEN
   - XML
+  - XPC
   - XSS
   - YAML
 tests:
@@ -181,5 +185,6 @@ tests:
       The Domain Name System (DNS) record changed. The DNS zone is fine, and
       the API returns JSON for PR #12 at commit `ee9f207`. Set `RUST_LOG` for
       the CLI. A virtual private server (VPS) is cheap, so the VPS stays. The ACME
-      client reaches the NAT over ICMP.
+      client reaches the NAT over ICMP. The XPC helper resets the USB adapter and
+      reads the BSD name and MTU.
     want: ''
