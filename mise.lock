@@ -3,20 +3,20 @@
 lockfile_version = 4
 
 [[tools."github:victor-software-house/hakkiri"]]
-version = "0.2.0"
+version = "0.2.1"
 backend = "github:victor-software-house/hakkiri"
-specifiers = ["0.2.0"]
+specifiers = ["v0.2.1"]
 
 [tools."github:victor-software-house/hakkiri"."platforms.linux-x64"]
-checksum = "sha256:352ee9c2fb478a9be7729d3c8c1d51c284b91ede7f7a3818bbb9a845616114a1"
-url = "https://github.com/victor-software-house/hakkiri/releases/download/v0.2.0/hakkiri_0.2.0_linux_x64.tar.gz"
-url_api = "https://api.github.com/repos/victor-software-house/hakkiri/releases/assets/843153130"
+checksum = "sha256:56d4b8aeb780ab0d44e37d5d69c4adac5d9727f88fcf979bb01394c786c23e5f"
+url = "https://github.com/victor-software-house/hakkiri/releases/download/v0.2.1/hakkiri_0.2.1_linux_x64.tar.gz"
+url_api = "https://api.github.com/repos/victor-software-house/hakkiri/releases/assets/903797934"
 provenance = "github-attestations"
 
 [tools."github:victor-software-house/hakkiri"."platforms.macos-arm64"]
-checksum = "sha256:9171cf2f8420d8c558ed7b3a66a66a03ad7bbdce355d0393b6952c12e8706472"
-url = "https://github.com/victor-software-house/hakkiri/releases/download/v0.2.0/hakkiri_0.2.0_macos_arm64.tar.gz"
-url_api = "https://api.github.com/repos/victor-software-house/hakkiri/releases/assets/843152968"
+checksum = "sha256:5cbf90a1a3471d972a51f4374b3bd289389fa1eb0ad2e4139415ff60b0ce8394"
+url = "https://github.com/victor-software-house/hakkiri/releases/download/v0.2.1/hakkiri_0.2.1_macos_arm64.tar.gz"
+url_api = "https://api.github.com/repos/victor-software-house/hakkiri/releases/assets/903797619"
 provenance = "github-attestations"
 
 [[tools."github:victor-software-house/qctl"]]
