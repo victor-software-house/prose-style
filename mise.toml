@@ -1,7 +1,7 @@
 min_version = "2026.11.6"
 
 [tools]
-"github:victor-software-house/hakkiri" = "0.2.0"
+"github:victor-software-house/hakkiri" = "v0.2.1"
 
 [settings]
 # mise loads git:: task includes only in experimental mode.
